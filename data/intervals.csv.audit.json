@@ -1,47 +1,123 @@
 {
-  "max_gap": 30,
+  "exposure_source": "official_NHL_shifts",
+  "interval_seconds": 1,
+  "horizon_seconds": 600,
+  "score_states": "trailing_tied_leading",
+  "perspective_seed": 3106,
+  "live_goalie_schema": 2,
+  "live_goalie_source": "MoneyPuck prefixes through current clock; goalie-specific; empty nets excluded",
   "seasons": [
     {
       "season": 2018,
-      "games": 1271,
-      "shots": 108657,
-      "intervals": 5818
+      "candidate_games": 1271,
+      "seconds": 482204,
+      "excluded_games": {
+        "shift_shot_disagreement": 300,
+        "missing_goalie_shifts": 15,
+        "score_inconsistency": 14
+      },
+      "mean_shot_shift_agreement": 0.9988430856467758,
+      "goalie_in_seconds": 434716,
+      "goalie_out_seconds": 47488,
+      "trailing_seconds": 218287,
+      "tied_seconds": 93089,
+      "leading_seconds": 170828
     },
     {
       "season": 2019,
-      "games": 1082,
-      "shots": 91536,
-      "intervals": 4450
+      "candidate_games": 1082,
+      "seconds": 405649,
+      "excluded_games": {
+        "shift_shot_disagreement": 266,
+        "score_inconsistency": 9,
+        "missing_goalie_shifts": 17
+      },
+      "mean_shot_shift_agreement": 0.9988597936116798,
+      "goalie_in_seconds": 367150,
+      "goalie_out_seconds": 38499,
+      "trailing_seconds": 179634,
+      "tied_seconds": 84851,
+      "leading_seconds": 141164
     },
     {
       "season": 2020,
-      "games": 868,
-      "shots": 70260,
-      "intervals": 3389
+      "candidate_games": 868,
+      "seconds": 323604,
+      "excluded_games": {
+        "shift_shot_disagreement": 211,
+        "score_inconsistency": 9,
+        "missing_goalie_shifts": 8
+      },
+      "mean_shot_shift_agreement": 0.9996670337489835,
+      "goalie_in_seconds": 293894,
+      "goalie_out_seconds": 29710,
+      "trailing_seconds": 140463,
+      "tied_seconds": 72103,
+      "leading_seconds": 111038
     },
     {
       "season": 2021,
-      "games": 1311,
-      "shots": 111624,
-      "intervals": 5874
+      "candidate_games": 1311,
+      "seconds": 662634,
+      "excluded_games": {
+        "score_inconsistency": 7,
+        "shift_shot_disagreement": 2
+      },
+      "mean_shot_shift_agreement": 0.9996343276352149,
+      "goalie_in_seconds": 594565,
+      "goalie_out_seconds": 68069,
+      "trailing_seconds": 298193,
+      "tied_seconds": 135072,
+      "leading_seconds": 229369
     },
     {
       "season": 2022,
-      "games": 1312,
-      "shots": 112450,
-      "intervals": 5772
+      "candidate_games": 1312,
+      "seconds": 657832,
+      "excluded_games": {
+        "score_inconsistency": 15,
+        "shift_shot_disagreement": 2
+      },
+      "mean_shot_shift_agreement": 0.9997326218012718,
+      "goalie_in_seconds": 593318,
+      "goalie_out_seconds": 64514,
+      "trailing_seconds": 290858,
+      "tied_seconds": 140014,
+      "leading_seconds": 226960
     },
     {
       "season": 2023,
-      "games": 1312,
-      "shots": 113398,
-      "intervals": 6005
+      "candidate_games": 1312,
+      "seconds": 655681,
+      "excluded_games": {
+        "score_inconsistency": 15,
+        "shift_shot_disagreement": 1
+      },
+      "mean_shot_shift_agreement": 0.9995993652972137,
+      "goalie_in_seconds": 587093,
+      "goalie_out_seconds": 68588,
+      "trailing_seconds": 298366,
+      "tied_seconds": 128006,
+      "leading_seconds": 229309
     },
     {
       "season": 2024,
-      "games": 1312,
-      "shots": 110864,
-      "intervals": 6418
+      "candidate_games": 1312,
+      "seconds": 649471,
+      "excluded_games": {
+        "score_inconsistency": 6,
+        "shift_shot_disagreement": 3,
+        "missing_goalie_shifts": 57
+      },
+      "mean_shot_shift_agreement": 0.9985219882696448,
+      "goalie_in_seconds": 570661,
+      "goalie_out_seconds": 78810,
+      "trailing_seconds": 306266,
+      "tied_seconds": 115796,
+      "leading_seconds": 227409
     }
+  ],
+  "live_goalie_features": [
+    "opponent_game_gsax"
   ]
 }

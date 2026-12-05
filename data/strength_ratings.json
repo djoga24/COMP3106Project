@@ -1,0 +1,649 @@
+{
+  "season": 2025,
+  "source_seasons": [
+    2023,
+    2024
+  ],
+  "teams": {
+    "ANA": 0.46001642296576767,
+    "ARI": 0.48600940197212195,
+    "BOS": 0.49261215415106224,
+    "BUF": 0.47954272944826515,
+    "CAR": 0.5542293901625953,
+    "CBJ": 0.4682217459534329,
+    "CGY": 0.4940292155326572,
+    "CHI": 0.430987073329708,
+    "COL": 0.5247121376996811,
+    "DAL": 0.5203159601500583,
+    "DET": 0.4705912316688998,
+    "EDM": 0.5618299529358461,
+    "FLA": 0.5415341258556973,
+    "LAK": 0.5460028402610185,
+    "MIN": 0.5008894203701566,
+    "MTL": 0.4683235724759657,
+    "NJD": 0.5168705821990014,
+    "NSH": 0.5122292179697385,
+    "NYI": 0.5011907693192967,
+    "NYR": 0.4877347489959471,
+    "OTT": 0.49591707699370285,
+    "PHI": 0.5231414465806629,
+    "PIT": 0.5014663515504864,
+    "SEA": 0.4852322845021027,
+    "SJS": 0.42828958747104384,
+    "STL": 0.4702296457626082,
+    "TBL": 0.5058668267385554,
+    "TOR": 0.5042760646264315,
+    "UTA": 0.5295955680792975,
+    "VAN": 0.5062596781432918,
+    "VGK": 0.5203317121534781,
+    "WPG": 0.5210164802525422,
+    "WSH": 0.496332327482656
+  },
+  "goalies": {
+    "8470594": {
+      "name": "Marc-Andre Fleury",
+      "attempts": 1973,
+      "gsax": -0.2144757107512371
+    },
+    "8471734": {
+      "name": "Jonathan Quick",
+      "attempts": 1741,
+      "gsax": -0.28262439779005527
+    },
+    "8473503": {
+      "name": "James Reimer",
+      "attempts": 1645,
+      "gsax": -0.13498257308707123
+    },
+    "8473575": {
+      "name": "Semyon Varlamov",
+      "attempts": 1293,
+      "gsax": 0.7294443726506804
+    },
+    "8474593": {
+      "name": "Jacob Markstrom",
+      "attempts": 3086,
+      "gsax": 0.15743585881294964
+    },
+    "8474596": {
+      "name": "Jake Allen",
+      "attempts": 2234,
+      "gsax": 0.5015969726247987
+    },
+    "8474636": {
+      "name": "Michael Hutchinson",
+      "attempts": 36,
+      "gsax": -0.39386418881118884
+    },
+    "8474682": {
+      "name": "Dustin Tokarski",
+      "attempts": 162,
+      "gsax": -0.7325978883495146
+    },
+    "8474889": {
+      "name": "Martin Jones",
+      "attempts": 683,
+      "gsax": 0.9146774030010718
+    },
+    "8475311": {
+      "name": "Darcy Kuemper",
+      "attempts": 2608,
+      "gsax": 0.5502915920223934
+    },
+    "8475660": {
+      "name": "Cam Talbot",
+      "attempts": 3247,
+      "gsax": 0.6968660171575637
+    },
+    "8475683": {
+      "name": "Sergei Bobrovsky",
+      "attempts": 3304,
+      "gsax": 0.2553623677546427
+    },
+    "8475717": {
+      "name": "Calvin Pickard",
+      "attempts": 1679,
+      "gsax": -0.15904018921721103
+    },
+    "8475789": {
+      "name": "Jack Campbell",
+      "attempts": 158,
+      "gsax": -0.977987230392157
+    },
+    "8475809": {
+      "name": "Scott Wedgewood",
+      "attempts": 1685,
+      "gsax": 0.04058007700258393
+    },
+    "8475831": {
+      "name": "Philipp Grubauer",
+      "attempts": 1982,
+      "gsax": -1.2079572773297491
+    },
+    "8475839": {
+      "name": "Louis Domingue",
+      "attempts": 71,
+      "gsax": 0.1112491495327103
+    },
+    "8475852": {
+      "name": "Petr Mrazek",
+      "attempts": 3285,
+      "gsax": -0.09997378444130126
+    },
+    "8475883": {
+      "name": "Frederik Andersen",
+      "attempts": 1087,
+      "gsax": 0.6987211488406881
+    },
+    "8476316": {
+      "name": "Laurent Brossoit",
+      "attempts": 732,
+      "gsax": 1.2639630600814662
+    },
+    "8476341": {
+      "name": "Anton Forsberg",
+      "attempts": 1768,
+      "gsax": -0.35294390485629334
+    },
+    "8476412": {
+      "name": "Jordan Binnington",
+      "attempts": 3825,
+      "gsax": 0.3451539266257668
+    },
+    "8476433": {
+      "name": "Magnus Hellberg",
+      "attempts": 70,
+      "gsax": 0.4616932875
+    },
+    "8476434": {
+      "name": "John Gibson",
+      "attempts": 2448,
+      "gsax": 0.4466616160118606
+    },
+    "8476876": {
+      "name": "Malcolm Subban",
+      "attempts": 42,
+      "gsax": 0.38834208219178085
+    },
+    "8476883": {
+      "name": "Andrei Vasilevskiy",
+      "attempts": 3695,
+      "gsax": 0.4111572458808619
+    },
+    "8476899": {
+      "name": "Matt Murray",
+      "attempts": 74,
+      "gsax": -0.4880752345679012
+    },
+    "8476904": {
+      "name": "Chris Driedger",
+      "attempts": 73,
+      "gsax": 0.24946688544891638
+    },
+    "8476914": {
+      "name": "Joonas Korpisalo",
+      "attempts": 2587,
+      "gsax": -0.32873072188931973
+    },
+    "8476932": {
+      "name": "Anthony Stolarz",
+      "attempts": 1931,
+      "gsax": 1.8792760797799173
+    },
+    "8476945": {
+      "name": "Connor Hellebuyck",
+      "attempts": 4149,
+      "gsax": 1.4357434237326667
+    },
+    "8476999": {
+      "name": "Linus Ullmark",
+      "attempts": 2756,
+      "gsax": 0.5817062737857618
+    },
+    "8477035": {
+      "name": "Matt Tomkins",
+      "attempts": 189,
+      "gsax": -1.1065753348519363
+    },
+    "8477293": {
+      "name": "Antti Raanta",
+      "attempts": 594,
+      "gsax": -0.10119799644549761
+    },
+    "8477361": {
+      "name": "Cal Petersen",
+      "attempts": 154,
+      "gsax": -1.4618600272277227
+    },
+    "8477405": {
+      "name": "Marcus Hogberg",
+      "attempts": 435,
+      "gsax": -0.31077415620437954
+    },
+    "8477424": {
+      "name": "Juuse Saros",
+      "attempts": 3918,
+      "gsax": -0.32525952903071015
+    },
+    "8477465": {
+      "name": "Tristan Jarry",
+      "attempts": 2831,
+      "gsax": 0.06503322622525155
+    },
+    "8477480": {
+      "name": "Eric Comrie",
+      "attempts": 984,
+      "gsax": 0.29213156401944895
+    },
+    "8477484": {
+      "name": "Spencer Martin",
+      "attempts": 836,
+      "gsax": -0.6833871510128914
+    },
+    "8477831": {
+      "name": "Pheonix Copley",
+      "attempts": 189,
+      "gsax": -0.6986865808656036
+    },
+    "8477967": {
+      "name": "Thatcher Demko",
+      "attempts": 2278,
+      "gsax": 0.591563904272152
+    },
+    "8477968": {
+      "name": "Alex Nedeljkovic",
+      "attempts": 2439,
+      "gsax": -0.1801550494607661
+    },
+    "8477970": {
+      "name": "Vitek Vanecek",
+      "attempts": 1808,
+      "gsax": -0.6314100602526725
+    },
+    "8477990": {
+      "name": "Brandon Halverson",
+      "attempts": 29,
+      "gsax": -0.8186791756272402
+    },
+    "8477992": {
+      "name": "Jonas Johansson",
+      "attempts": 1500,
+      "gsax": -0.4398797251428571
+    },
+    "8478007": {
+      "name": "Elvis Merzlikins",
+      "attempts": 3284,
+      "gsax": -0.08773387464629318
+    },
+    "8478009": {
+      "name": "Ilya Sorokin",
+      "attempts": 4122,
+      "gsax": 0.4681769515096066
+    },
+    "8478024": {
+      "name": "Ville Husso",
+      "attempts": 1063,
+      "gsax": -0.08444745773038843
+    },
+    "8478039": {
+      "name": "Kaapo Kahkonen",
+      "attempts": 1377,
+      "gsax": 0.07977111186232325
+    },
+    "8478048": {
+      "name": "Igor Shesterkin",
+      "attempts": 3943,
+      "gsax": 0.43133360839494395
+    },
+    "8478406": {
+      "name": "Mackenzie Blackwood",
+      "attempts": 3364,
+      "gsax": 0.037911587161040414
+    },
+    "8478433": {
+      "name": "Felix Sandstrom",
+      "attempts": 109,
+      "gsax": -1.2691090278551531
+    },
+    "8478435": {
+      "name": "Dan Vladar",
+      "attempts": 1635,
+      "gsax": -0.4762039782493369
+    },
+    "8478470": {
+      "name": "Sam Montembeault",
+      "attempts": 3451,
+      "gsax": 0.5293010491758985
+    },
+    "8478492": {
+      "name": "Ilya Samsonov",
+      "attempts": 2283,
+      "gsax": 0.27983738333991315
+    },
+    "8478499": {
+      "name": "Adin Hill",
+      "attempts": 2858,
+      "gsax": 0.2781280611325611
+    },
+    "8478848": {
+      "name": "Ales Stezka",
+      "attempts": 39,
+      "gsax": 0.08644937716262975
+    },
+    "8478872": {
+      "name": "Karel Vejmelka",
+      "attempts": 2908,
+      "gsax": 0.355956656428119
+    },
+    "8478905": {
+      "name": "Ivan Fedotov",
+      "attempts": 865,
+      "gsax": -1.5375497641255607
+    },
+    "8478916": {
+      "name": "Joey Daccord",
+      "attempts": 3652,
+      "gsax": 0.7203557444900051
+    },
+    "8478965": {
+      "name": "Kenneth Appleby",
+      "attempts": 9,
+      "gsax": -0.2123713552123552
+    },
+    "8478971": {
+      "name": "Connor Ingram",
+      "attempts": 2308,
+      "gsax": 0.26423112079749805
+    },
+    "8479193": {
+      "name": "Casey DeSmith",
+      "attempts": 1777,
+      "gsax": 1.0391359309324124
+    },
+    "8479292": {
+      "name": "Charlie Lindgren",
+      "attempts": 2814,
+      "gsax": -0.03630812304177548
+    },
+    "8479312": {
+      "name": "Alex Lyon",
+      "attempts": 2389,
+      "gsax": -0.22091423645320202
+    },
+    "8479361": {
+      "name": "Joseph Woll",
+      "attempts": 2285,
+      "gsax": 0.22509413214990137
+    },
+    "8479394": {
+      "name": "Carter Hart",
+      "attempts": 819,
+      "gsax": -0.34815952385406923
+    },
+    "8479406": {
+      "name": "Filip Gustavsson",
+      "attempts": 3392,
+      "gsax": 0.0965370571114772
+    },
+    "8479496": {
+      "name": "David Rittich",
+      "attempts": 1622,
+      "gsax": 0.43592929006410247
+    },
+    "8479973": {
+      "name": "Stuart Skinner",
+      "attempts": 3267,
+      "gsax": -0.08633329599090132
+    },
+    "8479979": {
+      "name": "Jake Oettinger",
+      "attempts": 3635,
+      "gsax": 0.009782349549549547
+    },
+    "8480045": {
+      "name": "Ukko-Pekka Luukkonen",
+      "attempts": 3524,
+      "gsax": 0.0033766404345521345
+    },
+    "8480051": {
+      "name": "Cayden Primeau",
+      "attempts": 1106,
+      "gsax": -0.48755465855457225
+    },
+    "8480191": {
+      "name": "Matt Villalta",
+      "attempts": 70,
+      "gsax": -0.33966672187499997
+    },
+    "8480193": {
+      "name": "Daniil Tarasov",
+      "attempts": 1525,
+      "gsax": 0.08989134704225356
+    },
+    "8480238": {
+      "name": "Jiri Patera",
+      "attempts": 207,
+      "gsax": 0.11088103282275714
+    },
+    "8480280": {
+      "name": "Jeremy Swayman",
+      "attempts": 3399,
+      "gsax": 0.41550155933132366
+    },
+    "8480313": {
+      "name": "Logan Thompson",
+      "attempts": 2935,
+      "gsax": 0.7795420116169545
+    },
+    "8480382": {
+      "name": "Alexandar Georgiev",
+      "attempts": 3458,
+      "gsax": -0.3942110533980583
+    },
+    "8480819": {
+      "name": "Jakub Skarek",
+      "attempts": 45,
+      "gsax": -1.3431489694915255
+    },
+    "8480843": {
+      "name": "Lukas Dostal",
+      "attempts": 3286,
+      "gsax": 0.14990480260181
+    },
+    "8480885": {
+      "name": "Olivier Rodrigue",
+      "attempts": 37,
+      "gsax": -0.653435700348432
+    },
+    "8480947": {
+      "name": "Kevin Lankinen",
+      "attempts": 2310,
+      "gsax": 0.057681987109374985
+    },
+    "8480981": {
+      "name": "Joel Hofer",
+      "attempts": 1929,
+      "gsax": 0.6745734607618173
+    },
+    "8480992": {
+      "name": "Magnus Chrona",
+      "attempts": 294,
+      "gsax": -2.158722325367647
+    },
+    "8481020": {
+      "name": "Justus Annunen",
+      "attempts": 1446,
+      "gsax": -0.07537351709905657
+    },
+    "8481031": {
+      "name": "Ivan Prosvetov",
+      "attempts": 289,
+      "gsax": -0.09802021892393324
+    },
+    "8481033": {
+      "name": "Akira Schmid",
+      "attempts": 617,
+      "gsax": 0.051037515570934236
+    },
+    "8481035": {
+      "name": "Samuel Ersson",
+      "attempts": 2761,
+      "gsax": -0.9078936612421122
+    },
+    "8481519": {
+      "name": "Spencer Knight",
+      "attempts": 1295,
+      "gsax": 0.46296023106796114
+    },
+    "8481529": {
+      "name": "Trent Miner",
+      "attempts": 46,
+      "gsax": -0.6020863344594596
+    },
+    "8481544": {
+      "name": "Mads Sogaard",
+      "attempts": 186,
+      "gsax": -2.4944946123853207
+    },
+    "8481611": {
+      "name": "Pyotr Kochetkov",
+      "attempts": 2511,
+      "gsax": -0.20267040094168784
+    },
+    "8481668": {
+      "name": "Arturs Silovs",
+      "attempts": 405,
+      "gsax": -0.9241156030534351
+    },
+    "8481692": {
+      "name": "Dustin Wolf",
+      "attempts": 2305,
+      "gsax": 0.3042264383561645
+    },
+    "8481707": {
+      "name": "Erik Portillo",
+      "attempts": 38,
+      "gsax": 0.24025914236111115
+    },
+    "8482076": {
+      "name": "Nico Daws",
+      "attempts": 810,
+      "gsax": 0.023363651886792493
+    },
+    "8482123": {
+      "name": "Drew Commesso",
+      "attempts": 39,
+      "gsax": -0.42012334256055356
+    },
+    "8482137": {
+      "name": "Yaroslav Askarov",
+      "attempts": 491,
+      "gsax": 0.4464239892037786
+    },
+    "8482221": {
+      "name": "Devon Levi",
+      "attempts": 985,
+      "gsax": 0.3280694971659919
+    },
+    "8482411": {
+      "name": "Hunter Shepard",
+      "attempts": 211,
+      "gsax": -0.8839100759219088
+    },
+    "8482445": {
+      "name": "Devin Cooley",
+      "attempts": 205,
+      "gsax": -1.5566644395604397
+    },
+    "8482446": {
+      "name": "Joel Blomqvist",
+      "attempts": 475,
+      "gsax": -0.9754203724137932
+    },
+    "8482447": {
+      "name": "Leevi Merilainen",
+      "attempts": 328,
+      "gsax": 0.0630058961937716
+    },
+    "8482487": {
+      "name": "Jakub Dobes",
+      "attempts": 533,
+      "gsax": 0.6073023652618136
+    },
+    "8482657": {
+      "name": "Sebastian Cossa",
+      "attempts": 18,
+      "gsax": -0.26182461194029855
+    },
+    "8482661": {
+      "name": "Jesper Wallstedt",
+      "attempts": 173,
+      "gsax": -0.9362709314420803
+    },
+    "8482668": {
+      "name": "Tristan Lennox",
+      "attempts": 2,
+      "gsax": -0.3750533373015873
+    },
+    "8482783": {
+      "name": "Aleksei Kolosov",
+      "attempts": 514,
+      "gsax": -0.867665755235602
+    },
+    "8482821": {
+      "name": "Arvid Soderblom",
+      "attempts": 2450,
+      "gsax": -1.014418505185185
+    },
+    "8482982": {
+      "name": "Jet Greaves",
+      "attempts": 823,
+      "gsax": 1.2422838657968311
+    },
+    "8483530": {
+      "name": "Jaxson Stauber",
+      "attempts": 183,
+      "gsax": -0.5584585889145497
+    },
+    "8483532": {
+      "name": "Clay Stevenson",
+      "attempts": 46,
+      "gsax": -0.3788910743243243
+    },
+    "8483575": {
+      "name": "Matt Murray",
+      "attempts": 24,
+      "gsax": 0.3392929890510949
+    },
+    "8483668": {
+      "name": "Nikke Kokko",
+      "attempts": 9,
+      "gsax": -0.5906369034749035
+    },
+    "8483710": {
+      "name": "Dennis Hildeby",
+      "attempts": 206,
+      "gsax": -0.8292817850877193
+    },
+    "8484268": {
+      "name": "Nikita Tolopilo",
+      "attempts": 35,
+      "gsax": -0.23174011929824556
+    },
+    "8484293": {
+      "name": "Yaniv Perets",
+      "attempts": 7,
+      "gsax": 0.13189961089494165
+    },
+    "8484312": {
+      "name": "Georgi Romanov",
+      "attempts": 319,
+      "gsax": -0.6294648717047451
+    },
+    "8484910": {
+      "name": "Victor Ostman",
+      "attempts": 15,
+      "gsax": 0.5430247433962264
+    }
+  }
+}
