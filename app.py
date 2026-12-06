@@ -1,8 +1,7 @@
 """Local model demo: python -m streamlit run app.py."""
 from pathlib import Path
-import json
 import joblib
-import pandas as pd
+import altair as alt
 import streamlit as st
 from data import LIVE_SCHEMA
 from model import saved_model_names
@@ -30,7 +29,8 @@ if any(getattr(m,'interval_seconds',5)!=1 or not getattr(m,'supports_terminal_st
     st.stop()
 with st.sidebar:
     st.header('Current situation')
-    seconds=st.slider('Seconds remaining',5,600,180,5)
+    seconds=st.number_input('Seconds remaining',min_value=1,max_value=600,value=180,step=1,key='seconds_left')
+    st.caption(f'Game clock: {seconds//60}:{seconds%60:02d} remaining')
     deficit=st.selectbox('Goals behind',[1,2,3,4,5])
     shot_diff=st.slider('Five-on-five unblocked attempt differential',-40,40,0)
     xgf=st.slider('Five-on-five xGF percentage',0,100,50)/100
@@ -73,29 +73,37 @@ cols[1].metric('Cautious pull time' if active_caution else 'Model pull time',clo
 cols[2].metric('Model estimate for selected plan' if active_caution else 'Estimated chance tied or ahead',f"{result['nonloss_probability']:.1%}")
 if active_caution:
     st.caption(f"Original model time: {clock(result['unadjusted_model_pull_seconds'])}. Caution discounts {caution_percent}% of the positive extra-attacker scoring boost and re-optimizes the policy.")
-    st.caption('The displayed probability evaluates this plan under the original learned model. The cautious-scenario probability is available in Details. Caution is not a confidence bound or proof that a later pull is better.')
+    st.caption('The displayed probability assesses this plan using the original model. The chart below compares choices using your cautious scoring assumptions.')
 st.caption('Future timing assumes no new goal and unchanged context. Reassess when the game changes.')
 if live_enabled and not model.gsax_training_range[0]<=gsax<=model.gsax_training_range[1]:
     st.warning('GSAx is outside the training range; this estimate extrapolates.')
-with st.expander('Details and model evidence'):
-    st.write(f'Selected model: {profile}. Action comparisons below use the scoring assumptions that selected this plan.')
-    st.dataframe(pd.DataFrame({'Action':['Pull now','Wait five seconds, then optimize'],
-        'Estimated chance tied or ahead':[result.get('decision_pull_now_probability',result['pull_now_probability']),result.get('decision_wait_then_optimize_probability',result['wait_then_optimize_probability'])]}),hide_index=True)
-    st.caption(f"Pulling now minus waiting: {result.get('decision_pull_now_advantage_percentage_points',result['pull_now_advantage_percentage_points']):+.4f} percentage points. This is a model estimate, not a confidence interval.")
-    curve=result['curve'].set_index('seconds_left')
+with st.expander('How the model calculates the probability'):
+    st.write('**1. Estimate what happens next.** A multinomial logistic regression model uses the score, time remaining, shot differential, xGF share and, when enabled, opponent goalie GSAx. It turns weighted combinations of these inputs into three probabilities that add up to 100%: your team scores, the opponent scores, or neither scores in the next second. It estimates these with the goalie in and out.')
+    st.write('**2. Find the best pull time.** The planner compares pulling with waiting in five-second steps, choosing the plan with the highest estimated chance of finishing regulation tied or ahead')
+
+    st.subheader('Pull now or wait?')
     columns=['decision_pull_now_probability','decision_wait_then_optimize_probability'] if active_caution else ['pull_now_probability','wait_then_optimize_probability']
-    st.line_chart(curve[columns].sort_index())
-    if active_caution:
-        st.write(f"Chance under cautious assumptions: {result['cautious_scenario_nonloss_probability']:.1%}. Original-model value difference from its unadjusted optimum: {result['model_estimated_cost_percentage_points']:.3f} percentage points.")
-    st.download_button('Download decision table',result['curve'].to_csv(index=False),'goalie_pull_decisions.csv','text/csv')
-    st.write('Multinomial logistic regression estimates one-second goal outcomes. Five-second transitions feed backward dynamic programming. Extra-attacker stint duration advances during a pull; an equalizer returns the goalie and play continues. The opponent may pull after falling behind using an empirically estimated first-pull policy.')
-    st.write('The model can recommend an early pull or no pull within the remaining window. The optional caution setting reduces scoring uplift under hypothetical assumptions. It does not add learned possession, substitution safety, power plays, personnel changes, overtime or shootouts. See README.md for the data and assumptions.')
-    for name in ['test_metrics.csv','policy_summary.csv']:
-        path=Path('results')/name
-        if path.exists():
-            st.write(name)
-            st.dataframe(pd.read_csv(path),hide_index=True)
-    path=Path('results/evaluation.json')
-    if path.exists():
-        summary=json.loads(path.read_text())
-        st.json({key:summary[key] for key in ['checks','sampled_games','actions_now']})
+    curve=result['curve'][['seconds_left',*columns]].rename(columns={columns[0]:'Pull now',columns[1]:'Wait, then follow the plan'})
+    curve['Time remaining']=curve['seconds_left'].map(lambda value:f'{int(value)//60}:{int(value)%60:02d}')
+    chart_data=curve.melt(id_vars=['seconds_left','Time remaining'],var_name='Choice',value_name='Probability')
+    # Anchor percentages at zero and keep the full range of both forecasts visible.
+    upper=min(1.,max(.05,float(chart_data['Probability'].max())*1.1))
+    lines=alt.Chart(chart_data).mark_line(strokeWidth=3,point=len(curve)==1).encode(
+        x=alt.X('seconds_left:Q',title='Time remaining in regulation',
+                scale=alt.Scale(domain=[0,seconds],reverse=True),
+                axis=alt.Axis(values=sorted({0,seconds,*range(30,seconds,30)}),
+                              labelExpr="floor(datum.value / 60) + ':' + (datum.value % 60 < 10 ? '0' : '') + datum.value % 60",
+                              labelOverlap=True)),
+        y=alt.Y('Probability:Q',title='Chance tied or ahead',
+                scale=alt.Scale(domain=[0,upper]),axis=alt.Axis(format='.0%')),
+        color=alt.Color('Choice:N',title=None,sort=['Pull now','Wait, then follow the plan'],
+                        scale=alt.Scale(domain=['Pull now','Wait, then follow the plan'],range=['#c43e4f','#2878b5']),
+                        legend=alt.Legend(orient='bottom')),
+        tooltip=[alt.Tooltip('Time remaining:N'),alt.Tooltip('Choice:N'),alt.Tooltip('Probability:Q',format='.2%',title='Chance tied or ahead')])
+    chart=lines
+    pull_at=result['recommended_pull_seconds']
+    if pull_at is not None:
+        marker=alt.Chart(alt.Data(values=[{'seconds_left':pull_at,'Recommendation':clock(pull_at)}])).mark_rule(color='#666666',strokeDash=[5,5]).encode(
+            x='seconds_left:Q',tooltip=[alt.Tooltip('Recommendation:N',title='Recommended pull')])
+        chart=lines+marker
+    st.altair_chart(chart.properties(height=320),width='stretch')
