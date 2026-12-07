@@ -3,6 +3,11 @@ from pathlib import Path
 import joblib
 import altair as alt
 import streamlit as st
+from streamlit.runtime.scriptrunner import get_script_run_ctx
+
+if get_script_run_ctx(suppress_warning=True) is None:
+    raise SystemExit('This project uses the GUI. Start it with: python -m streamlit run app.py')
+
 from data import LIVE_SCHEMA
 from model import saved_model_names
 from planner import Situation,recommend
@@ -20,7 +25,7 @@ def load_models():
 
 
 if not Path('results/context.joblib').exists():
-    st.info('Extract the complete project with trained models, or run python main.py train.')
+    st.info('Extract the complete project with trained models. See README.md for Python retraining instructions.')
     st.stop()
 models=load_models()
 if any(getattr(m,'interval_seconds',5)!=1 or not getattr(m,'supports_terminal_states',False)
