@@ -103,7 +103,7 @@ class GoalModel:
 
         Constant hazards within the short forecast step. This is the
         first-event distribution; the planner still assumes at most one goal
-        per five-second step.
+        per planning interval (up to five seconds).
         """
         p = self.predict(frame)
         base = getattr(self, 'interval_seconds', 5)
@@ -168,10 +168,10 @@ def train(frame, output):
     if not np.isfinite(frame.extra_attacker_seconds).all() or frame.extra_attacker_seconds.lt(0).any():
         raise ValueError('Observed extra-attacker elapsed times must be finite and nonnegative')
     if not set(LIVE_COLUMNS).issubset(frame.columns):
-        raise ValueError('This dataset predates live GSAx. Run the updated prepare command or use the included processed CSV.')
+        raise ValueError('This dataset predates live GSAx. Call the updated prepare() function or use the included processed CSV.')
     if (not frame.deficit.eq(0).any() or not frame.deficit.lt(0).any()
             or 'interval_seconds' not in frame or not frame.interval_seconds.eq(1).all()):
-        raise ValueError('Training requires one-second clock data including ties and leads. Run the updated prepare command first.')
+        raise ValueError('Training requires one-second clock data including ties and leads. Call the updated prepare() function first.')
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     train_data = frame[frame.season <= 2022]
