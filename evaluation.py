@@ -18,6 +18,9 @@ def compare_policies(frame, models, output, sample_size=100, seed=3106):
     Probabilities below are all evaluated under the richest available transition model,
     including policies chosen by the baseline models. This makes the policies
     comparable but is a model-based assessment, not a causal performance test.
+    
+    
+    
     """
     output = Path(output)
     eligible = frame[(frame.season == 2024) & (frame.pulled == 0) & (frame.deficit.between(1,2))].copy()
