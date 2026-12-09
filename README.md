@@ -3,6 +3,7 @@
 **Author:** Dev Jogalekar — Carleton University  
 **Last updated:** 2026-12-08
 
+
 ## Run the app
 
 Install **Python 3.12**, download and extract the project, then open a terminal in the folder containing `app.py`.
