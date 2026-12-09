@@ -20,7 +20,7 @@ Start the GUI:
 python -m streamlit run app.py
 ```
 
-Open the local URL printed in the terminal. The trained models are included and load automatically from `model_context/` or `results/`. No model-folder copying, data downloads or retraining is needed to use the app. After the first installation, only the launch command is needed.
+Open the local URL printed in the terminal. The app loads its trained models from `results/`. In the GitHub download, rename `model_context` to `results` before launching; the ZIP distribution already uses `results/`. No data downloads or retraining are needed. After the first installation, only the launch command is needed.
 
 ## Using the GUI
 
@@ -109,9 +109,8 @@ Probability evaluation uses **log loss**, **multiclass Brier score**, and groupe
 | `planner.py` | Dynamic programming and optional caution scenarios. |
 | `evaluation.py` | Probability diagnostics, policy comparisons and sensitivity analysis. |
 | `model_context/` | Included trained models and training metadata. |
-| `results/` | Equivalent model folder used by the ZIP distribution; also holds its saved evaluation outputs. |
+| `results/` | Trained model folder read by the app; also contains any saved evaluation outputs. |
 | `requirements.txt` | Python dependencies, including Streamlit and versions compatible with the saved models. |
-| `tests/test_attempt_direction.py` | Checks that positive attempt differential favors the requesting team. |
 | `data/` | Processed dataset, source manifests, dictionary and preparation audit. |
 
 The GUI uses `context.joblib`, `live.joblib` and `training_metadata.json`. `score_clock.joblib` supports comparison experiments. The application uses the GUI for recommendations.
