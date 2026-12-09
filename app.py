@@ -5,6 +5,7 @@ import altair as alt
 import streamlit as st
 from streamlit.runtime.scriptrunner import get_script_run_ctx
 
+
 if get_script_run_ctx(suppress_warning=True) is None:
     raise SystemExit('This project uses the GUI. Start it with: python -m streamlit run app.py')
 
