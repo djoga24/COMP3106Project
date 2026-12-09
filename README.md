@@ -1,7 +1,7 @@
-# Goalie Pull Model
+### Goalie Pull Model
 
-## Author: Dev Jogalekar- Carleton University
-## Last Updated: 2026-12-08
+**Author:** Dev Jogalekar — Carleton University  
+**Last updated:** 2026-12-08
 
 ## Run the app
 
