@@ -10,8 +10,40 @@ import pandas as pd
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from strength import (five_on_five,preseason_ratings,summarize_season,matchup_strengths,
-                      goalie_histories,observed_gsax,LIVE_COLUMNS,LIVE_SCHEMA)
+LIVE_COLUMNS = ('opponent_game_gsax',)
+LIVE_SCHEMA = 2
+
+def five_on_five(shots):
+    return ((shots.homeSkatersOnIce == 5) & (shots.awaySkatersOnIce == 5)
+            & (shots.homeEmptyNet == 0) & (shots.awayEmptyNet == 0))
+
+
+def goalie_histories(game):
+    """Return inclusive prefixes indexed exactly like a time/shotID-sorted game.
+
+    The caller selects the last shot observed by clock t. Prefixes never use
+    later shots, and missing goalie IDs are never assigned to the next goalie.
+    """
+    if 'goalieIdForShot' not in game:
+        raise ValueError('Current-game GSAx requires MoneyPuck goalieIdForShot')
+    ids = pd.to_numeric(game.goalieIdForShot, errors='coerce').fillna(0).to_numpy(int)
+    shooting_home = game.team.eq('HOME').to_numpy()
+    empty = np.where(shooting_home, game.awayEmptyNet, game.homeEmptyNet).astype(bool)
+    saved = game.xGoal.to_numpy(float) - game.goal.to_numpy(int)
+    histories = {}
+    for goalie in np.unique(ids[ids > 0]):
+        mask = (ids == goalie) & ~empty
+        histories[int(goalie)] = np.cumsum(np.where(mask, saved, 0.))
+    return histories
+
+
+
+def observed_gsax(histories, goalie, last_observed_shot):
+    """Unknown/new goalies have neutral GSAx, rather than future performance."""
+    if goalie not in histories or last_observed_shot < 0:
+        return 0.
+    return float(histories[goalie][last_observed_shot])
+
 
 # MoneyPuck shot source
 BASE_URL = 'https://peter-tanner.com/moneypuck/downloads/'
@@ -23,7 +55,7 @@ COLUMNS = ['season', 'game_id', 'shotID', 'time', 'period', 'isPlayoffGame',
            'homeTeamCode', 'awayTeamCode']
 
 
-GOALIE_COLUMNS = ['goalieIdForShot', 'goalieNameForShot']
+GOALIE_COLUMNS = ['goalieIdForShot']
 
 
 def download_shots(raw_dir, seasons=range(2018, 2025)):
@@ -76,53 +108,6 @@ def read_season(path):
     return frame.loc[(frame.isPlayoffGame == 0) & (frame.period <= 3)].copy()
 
 
-def prepare(raw_dir, output, max_gap=30):
-    if max_gap < 5:
-        raise ValueError('max_gap must be at least five seconds')
-    files = {int(p.stem.split('_')[-1]): p for p in Path(raw_dir).glob('shots_*.zip')}
-    files.update({int(p.stem.split('_')[-1]): p for p in Path(raw_dir).glob('shots_*.csv')})
-    if set(files) != set(range(2018, 2025)):
-        raise ValueError('Provide shots_2018 through shots_2024 as CSV or ZIP (all seven seasons).')
-    rows = []
-    audit = []
-    history = {}
-    has_goalies = None
-    for season, path in sorted(files.items()):
-        frame = read_season(path)
-        if set(frame.season.unique()) != {season}:
-            raise ValueError(f'Season column does not match filename: {path}')
-        season_has_goalies = 'goalieIdForShot' in frame
-        if has_goalies is None:
-            has_goalies = season_has_goalies
-        if has_goalies != season_has_goalies:
-            raise ValueError('Use files with consistent goalie ID columns across seasons')
-        ratings = None
-        if has_goalies:
-            frame['goalieIdForShot'] = pd.to_numeric(frame.goalieIdForShot, errors='raise')
-            if 'goalieNameForShot' not in frame:
-                frame['goalieNameForShot'] = None
-            ratings = preseason_ratings(history, season)
-            history[season] = summarize_season(frame)
-        season_rows = []
-        for _, game in frame.groupby(['season', 'game_id'], sort=False):
-            season_rows.extend(intervals_for_game(game, max_gap, ratings=ratings))
-        rows.extend(season_rows)
-        audit.append({'season': season, 'games': int(frame.game_id.nunique()),
-                      'shots': len(frame), 'intervals': len(season_rows)})
-        print(audit[-1], flush=True)
-    result = pd.DataFrame(rows)
-    if result.empty:
-        raise ValueError('No usable intervals')
-    if result.duplicated(['season', 'game_id', 'seconds_left']).any():
-        raise ValueError('Overlapping intervals')
-    output = Path(output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    result.to_csv(output, index=False, compression='infer')
-    output.with_suffix('.audit.json').write_text(json.dumps({'max_gap': max_gap, 'seasons': audit}, indent=2))
-    if has_goalies:
-        snapshot = preseason_ratings(history, max(files) + 1)
-        output.with_name('strength_ratings.json').write_text(json.dumps(snapshot, indent=2))
-    return result
 
 # NHL shift source
 URL = "https://api.nhle.com/stats/rest/en/shiftcharts"
@@ -207,7 +192,7 @@ def load_shifts(directory, season):
         key=lambda p: int(p.name.split("_")[2].split(".")[0]),
     )
     if not paths:
-        raise ValueError(f"Missing shifts for {season}; run python main.py download")
+        raise ValueError(f"Missing shifts for {season}; call download_shifts() as shown in README.md")
     rows = []
     total = None
     for path in paths:
@@ -256,10 +241,8 @@ INTERVAL_COLUMNS = [
     "xgf_share",
     "outcome",
     "interval_seconds",
-    "team_xgf_diff",
-    "own_goalie_gsax",
-    "opponent_goalie_gsax",
     *LIVE_COLUMNS,
+    "extra_attacker_seconds",
 ]
 
 
@@ -311,12 +294,17 @@ def consistent_scores(game):
     )
 
 
-def game_rows(game, shifts, goalie_ids, ratings):
+def game_rows(game, shifts, goalie_ids):
     game = game.sort_values(["time", "shotID"]).reset_index(drop=True)
     if not consistent_scores(game):
         return [], {"excluded": "score_inconsistency"}
     home, away = game.homeTeamCode.iloc[0], game.awayTeamCode.iloc[0]
     skaters, goalies, goalie_at = shift_clock(shifts, home, away, goalie_ids)
+    empty_age=np.zeros_like(goalies,dtype=int)
+    for side in [0,1]:
+        empty=goalies[side]==0
+        last_in=np.maximum.accumulate(np.where(~empty,np.arange(1200),-1))
+        empty_age[side]=np.where(empty,np.arange(1200)-last_in-1,0)
     if not np.any(goalies):
         return [], {"excluded": "missing_goalie_shifts"}
     # Compare only the two relevant manpower situations. At an exact shift
@@ -397,13 +385,6 @@ def game_rows(game, shifts, goalie_ids, ratings):
             if hxg[i] + axg[i] > 0
             else 0.5
         )
-        strengths = matchup_strengths(
-            ratings,
-            home if focus_is_home else away,
-            away if focus_is_home else home,
-            int(goalie_at[side, j]),
-            int(goalie_at[1 - side, j]),
-        )
         live_gsax = observed_gsax(histories, int(goalie_at[1 - side, j]), i)
         outcome = 0
         if t + 1 in goal_times:
@@ -420,42 +401,40 @@ def game_rows(game, shifts, goalie_ids, ratings):
                 float(share),
                 outcome,
                 1,
-                *strengths.values(),
                 live_gsax,
+                int(empty_age[side,j]) if pulled else 0,
             )
         )
     return rows, {"excluded": None, "agreement": agreement}
 
 
-def prepare(raw_dir, shifts_dir, output):
+def prepare(raw_dir, shifts_dir, output, events_dir=None):
     files = {int(p.stem.split("_")[-1]): p for p in Path(raw_dir).glob("shots_*.zip")}
     files.update(
         {int(p.stem.split("_")[-1]): p for p in Path(raw_dir).glob("shots_*.csv")}
     )
-    if set(files) != set(range(2018, 2025)):
-        raise ValueError("Provide shots_2018 through shots_2024")
+    if set(files)!=set(range(2018,2025)):
+        raise ValueError("Provide all seven seasons from 2018 through 2024")
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    events_dir=Path(events_dir) if events_dir is not None else output.parent/'nhl_events'
     temporary = output.with_suffix(".tmp")
-    history = {}
     audit = []
     with gzip.open(temporary, "wt") as target:
         for season, path in sorted(files.items()):
             shots = read_season(path)
             if set(shots.season.unique()) != {season}:
                 raise ValueError(f"Season values do not match filename: {path}")
-            required_goalie_columns = {"goalieIdForShot", "goalieNameForShot"}
+            required_goalie_columns = {"goalieIdForShot"}
             if not required_goalie_columns.issubset(shots.columns):
                 raise ValueError(
-                    "Use the complete MoneyPuck shot CSV including goalie IDs and names"
+                    "Use the complete MoneyPuck shot CSV including goalie IDs"
                 )
             goalie_ids = set(
                 pd.to_numeric(shots.goalieIdForShot, errors="coerce")
                 .dropna()
                 .astype(int)
             ) - {0}
-            ratings = preseason_ratings(history, season)
-            history[season] = summarize_season(shots)
             shifts = pd.DataFrame(load_shifts(shifts_dir, season))
             grouped = {
                 int(k): v.to_dict("records") for k, v in shifts.groupby("gameId")
@@ -466,7 +445,7 @@ def prepare(raw_dir, shifts_dir, output):
             for game_id, game in shots.groupby("game_id", sort=False):
                 full_id = season * 1000000 + int(game_id)
                 sample, quality = game_rows(
-                    game, grouped.get(full_id, []), goalie_ids, ratings
+                    game, grouped.get(full_id, []), goalie_ids
                 )
                 if quality["excluded"]:
                     reason = quality["excluded"]
@@ -477,6 +456,20 @@ def prepare(raw_dir, shifts_dir, output):
             frame = pd.DataFrame(rows, columns=INTERVAL_COLUMNS)
             if frame.empty:
                 raise ValueError(f"No usable shift-based exposure for {season}")
+            # Checked 2018 feeds contain no delayed-call flags. Do not call
+            # their six-on-five exposure strategic simply because flags lack.
+            unclassified_out=int(frame.pulled.eq(1).sum()) if season<2019 else 0
+            if unclassified_out:frame=frame[frame.pulled.eq(0)].copy()
+            pulled_games=frame.loc[frame.pulled==1,'game_id'].unique()
+            full_ids=[season*1000000+int(game) for game in pulled_games]
+            download_events(events_dir,full_ids)
+            drop=[];delayed_games=0
+            for game_id,group in frame[frame.pulled==1].groupby('game_id'):
+                events=fetch_events(events_dir,season*1000000+int(game_id))['events']
+                mask=delayed_penalty_mask(events)
+                indexes=group.index[mask[(1200-group.seconds_left).to_numpy(int)]]
+                if len(indexes):delayed_games+=1;drop.extend(indexes.tolist())
+            frame=frame.drop(index=drop)
             frame.to_csv(target, index=False, header=(season == 2018))
             record = {
                 "season": season,
@@ -489,6 +482,9 @@ def prepare(raw_dir, shifts_dir, output):
                 "trailing_seconds": int(frame.deficit.gt(0).sum()),
                 "tied_seconds": int(frame.deficit.eq(0).sum()),
                 "leading_seconds": int(frame.deficit.lt(0).sum()),
+                "delayed_penalty_seconds_removed":len(drop),
+                "unclassified_goalie_out_seconds_removed":unclassified_out,
+                "games_with_delayed_penalty_pull_removed":delayed_games,
             }
             audit.append(record)
             print(record, flush=True)
@@ -503,12 +499,129 @@ def prepare(raw_dir, shifts_dir, output):
                 "perspective_seed": 3106,
                 "live_goalie_schema": LIVE_SCHEMA,
                 "live_goalie_source": "MoneyPuck prefixes through current clock; goalie-specific; empty nets excluded",
+                "extra_attacker_state":"Observed seconds since goalie left; reset on return",
+                "strategic_out_first_season":2019,
+                "delayed_penalty_filter":"Official NHL delayed-penalty flags through next whistle/goal, with one-second boundary padding",
                 "seasons": audit,
             },
             indent=2,
         )
     )
-    output.with_name("strength_ratings.json").write_text(
-        json.dumps(preseason_ratings(history, 2025), indent=2)
-    )
     return pd.read_csv(output)
+
+
+EVENT_URL='https://api-web.nhle.com/v1/gamecenter/{game}/play-by-play'
+
+
+def fetch_events(directory,game):
+    """Cache the official third-period delayed-penalty/whistle timeline."""
+    import threading
+    if not hasattr(fetch_events,'clients'):
+        fetch_events.clients=threading.local()
+    if not hasattr(fetch_events.clients,'session'):
+        fetch_events.clients.session=shift_session()
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+    path=directory/f'events_{game}.json.gz'
+    if path.exists():
+        with gzip.open(path,'rt') as source:return json.load(source)
+    response=fetch_events.clients.session.get(EVENT_URL.format(game=game),timeout=(15,45))
+    response.raise_for_status();raw=response.json()
+    plays=[p for p in raw.get('plays',[]) if p.get('periodDescriptor',{}).get('number')==3]
+    if raw.get('id')!=game or not plays:
+        raise ValueError(f'Missing official third-period event data for {game}')
+    events=[{'seconds':clock_seconds(p['timeInPeriod']),'type':p['typeCode'],'order':p.get('sortOrder',p['eventId'])}
+            for p in plays if p.get('typeCode') in [535,505,509,516,502,521]]
+    result={'game_id':game,'date':raw.get('gameDate'),'events':events}
+    from uuid import uuid4
+    temporary=path.with_name(path.name+f'.{uuid4().hex}.tmp')
+    with gzip.open(temporary,'wt') as target:json.dump(result,target,separators=(',',':'))
+    temporary.replace(path)
+    return result
+
+
+ARCHIVE_URL='https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_lite/play_by_play_lite_{end_year}.parquet'
+EVENT_KINDS={'DELAYED_PENALTY':535,'GOAL':505,'PENALTY':509,'STOP':516,'FACEOFF':502,'PERIOD_END':521}
+
+
+def archive_events(directory,season,games):
+    """NHL event archive via SportsDataverse, CC BY 4.0; no archive xG used.
+
+    End-year naming differs from MoneyPuck's starting-year naming. Keep the
+    source SHA and compare masks wherever direct NHL snapshots are available.
+    """
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+    path=directory/f'pbp_{season+1}.parquet'
+    url=ARCHIVE_URL.format(end_year=season+1)
+    if not path.exists():
+        response=shift_session().get(url,timeout=(20,180));response.raise_for_status()
+        temporary=path.with_suffix('.tmp');temporary.write_bytes(response.content);temporary.replace(path)
+    frame=pd.read_parquet(path,columns=['game_id','period','period_seconds','event_type','event_idx'])
+    frame=frame[frame.period.eq(3)&frame.event_type.isin(EVENT_KINDS)]
+    grouped={int(game):group for game,group in frame.groupby('game_id')}
+    matched=0;different=0
+    for game in games:
+        if game not in grouped:
+            # Missing archive games are fetched directly, never treated as
+            # containing no delayed calls.
+            fetch_events(directory,game)
+            continue
+        group=grouped[game]
+        events=[{'seconds':int(r.period_seconds),'type':EVENT_KINDS[r.event_type],'order':int(r.event_idx)} for r in group.itertuples()]
+        if not any(e['type']==521 for e in events):
+            raise ValueError(f'Incomplete archived third period for {game}')
+        target=directory/f'events_{game}.json.gz'
+        if target.exists():
+            direct=fetch_events(directory,game)
+            matched+=1
+            different+=int(not np.array_equal(delayed_penalty_mask(direct['events']),delayed_penalty_mask(events)))
+            # Existing direct source remains authoritative if feeds differ.
+            continue
+        result={'game_id':game,'source':url,'events':events}
+        with gzip.open(target.with_suffix('.tmp'),'wt') as output:json.dump(result,output,separators=(',',':'))
+        target.with_suffix('.tmp').replace(target)
+    return {'season':season,'url':url,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+            'games':len(games),'direct_mask_comparisons':matched,'different_masks':different}
+
+
+def download_events(directory,games,workers=4):
+    games=sorted(set(map(int,games)));completed=0
+    archive_records=[]
+    for season in sorted({g//1000000 for g in games}):
+        selected=[g for g in games if g//1000000==season]
+        if any(not (Path(directory)/f'events_{g}.json.gz').exists() for g in selected):
+            archive_records.append(archive_events(directory,season,selected))
+    # Keep archive provenance across per-season prepare calls.
+    provenance=Path(directory)/'archive_sources.json'
+    prior=json.loads(provenance.read_text()) if provenance.exists() else []
+    by_season={row['season']:row for row in prior+archive_records}
+    provenance.write_text(json.dumps(list(by_season.values()),indent=2))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures={pool.submit(fetch_events,directory,game):game for game in games}
+        for future in as_completed(futures):
+            future.result();completed+=1
+            if completed%100==0 or completed==len(games):
+                print(f'Official event checks: {completed}/{len(games)}',flush=True)
+    manifest={'endpoint':EVENT_URL,'archive_sources':list(by_season.values()),'archive_attribution':'SportsDataverse, CC BY 4.0; NHL source events only', 'purpose':'Identify delayed-penalty exposure, not future predictor features',
+              'files':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+                       for p in sorted(Path(directory).glob('events_*.json.gz'))]}
+    Path(directory).parent.joinpath('event_manifest.json').write_text(json.dumps(manifest,indent=2))
+
+
+def delayed_penalty_mask(events):
+    """Censor active delayed calls, including terminal goals; one-second padding.
+
+    Both successful and unsuccessful delayed-penalty pulls are excluded. The
+    flag is treatment classification, never a predictor derived from a goal.
+    """
+    mask=np.zeros(1200,dtype=bool);start=None
+    # NHL event IDs can be entered after a same-clock whistle/goal, so a
+    # delayed flag must be considered before closing events at that timestamp.
+    # Otherwise a zero-length call could incorrectly censor several minutes.
+    by_time={}
+    for event in events:by_time.setdefault(event['seconds'],set()).add(event['type'])
+    for t,kinds in sorted(by_time.items()):
+        if 535 in kinds:start=t if start is None else min(start,t)
+        if start is not None and kinds.intersection({505,509,516,502,521}):
+            mask[max(0,start-1):min(1200,max(start,t)+1)]=True;start=None
+    if start is not None:mask[max(0,start-1):]=True
+    return mask
