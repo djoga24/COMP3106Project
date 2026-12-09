@@ -89,10 +89,10 @@ NHL shift charts supply goalie/skater occupancy. NHL play-by-play [SportsDataver
 | `evaluation.py` | Calculates model evaluation metrics. |
 | `model.py` | Creates and trains the scoring models. |
 | `planner.py` | Plans pull timing in five-second intervals and handles caution mode. |
-| `model_context/` | Stores trained models and model information. |
-| `results/` | Model folder used by the app; also stores evaluation results. |
 | `requirements.txt` | Lists the Python packages needed to run the app. |
 | `data/` | Stores the hockey dataset and supporting files. |
+| `model_context/` | Stores trained models and model information. |
+
 
 The GUI uses `context.joblib`, `live.joblib` and `training_metadata.json`. `score_clock.joblib` supports comparison experiments. The application uses the GUI for recommendations.
 
