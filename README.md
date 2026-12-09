@@ -83,15 +83,15 @@ NHL shift charts supply goalie/skater occupancy. NHL play-by-play [SportsDataver
 
 | File or folder | Purpose |
 | --- | --- |
-| `app.py` | Streamlit inputs, recommendations, model explanation and chart. |
-| `data.py` | Source downloads, clock reconstruction, filtering and current-game GSAx. |
-| `model.py` | Feature construction, supervised learning, tuning and model storage. |
-| `planner.py` | Dynamic programming and optional caution scenarios. |
-| `evaluation.py` | Probability diagnostics, policy comparisons and sensitivity analysis. |
-| `model_context/` | Included trained models and training metadata. |
-| `results/` | Trained model folder read by the app; also contains any saved evaluation outputs. |
-| `requirements.txt` | Python dependencies, including Streamlit and versions compatible with the saved models. |
-| `data/` | Processed dataset, source manifests, dictionary and preparation audit. |
+| `app.py` | Runs the Streamlit GUI. |
+| `data.py` | Reads in and processes the hockey data. |
+| `evaluation.py` | Calculates model evaluation metrics. |
+| `model.py` | Creates and trains the scoring models. |
+| `planner.py` | Plans pull timing in five-second intervals and handles caution mode. |
+| `model_context/` | Stores trained models and model information. |
+| `results/` | Model folder used by the app; also stores evaluation results. |
+| `requirements.txt` | Lists the Python packages needed to run the app. |
+| `data/` | Stores the hockey dataset and supporting files. |
 
 The GUI uses `context.joblib`, `live.joblib` and `training_metadata.json`. `score_clock.joblib` supports comparison experiments. The application uses the GUI for recommendations.
 
