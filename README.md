@@ -6,37 +6,21 @@ The application uses a Streamlit GUI. Inputs are entered manually; the trained m
 
 ## Run the app
 
-Use Python **3.11 or 3.12**. Clone or download this repository, then open a terminal in the folder containing `app.py`.
+Install **Python 3.12**, download and extract the project, then open a terminal in the folder containing `app.py`.
 
-The included model files are stored in `model_context/`, while the current app loads them from `results/`. The setup commands below create the expected runtime copy. The repository currently has no `requirements.txt`, so dependencies are installed explicitly. The NumPy, pandas and scikit-learn versions match the saved training metadata.
-
-### Windows PowerShell
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install streamlit==1.67.0 altair==6.3.0 numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 joblib==1.5.3 requests==2.34.2 matplotlib==3.10.8 pyarrow==26.0.1
-New-Item -ItemType Directory -Force results | Out-Null
-Copy-Item model_context\*.joblib, model_context\training_metadata.json -Destination results
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-### macOS or Linux
+Install Streamlit and the other dependencies:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install streamlit==1.67.0 altair==6.3.0 numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 joblib==1.5.3 requests==2.34.2 matplotlib==3.10.8 pyarrow==26.0.1
-mkdir -p results
-cp model_context/*.joblib model_context/training_metadata.json results/
-.venv/bin/python -m streamlit run app.py
+python -m pip install -r requirements.txt
 ```
 
-Open the local URL printed by Streamlit. After setup, launch the app using the final command for your platform. With dependencies installed in your active Python environment, the command is:
+Start the GUI:
 
 ```bash
 python -m streamlit run app.py
 ```
 
-The former `main.py` terminal interface has been removed. Running `python app.py` directly exits with GUI launch instructions. The included models are already trained; ordinary app use does not require downloading source seasons or retraining.
+Open the local URL printed in the terminal. The trained models are included and load automatically from `model_context/` or `results/`. No model-folder copying, data downloads or retraining is needed to use the app. After the first installation, only the launch command is needed.
 
 ## Using the GUI
 
@@ -44,7 +28,7 @@ The former `main.py` terminal interface has been removed. Running `python app.py
 | --- | --- |
 | Seconds remaining | Any whole number from **1 to 600**. Enter `400` for **6:40**; the clock beneath the input confirms it. |
 | Goals behind | Deficit from **1 to 5**. A 3–2 score means one goal behind. |
-| Five-on-five unblocked attempt differential | Your team's cumulative five-on-five unblocked attempts minus the opponent's. Includes misses; this is not shots on goal. |
+| Five-on-five unblocked attempt differential | Your team's cumulative five-on-five unblocked attempts minus the opponent's. **+40 means 40 more for your team; −40 means 40 more for the opponent.** Includes misses, rather than only shots on goal. |
 | Five-on-five xGF percentage | Your team's share of the combined five-on-five expected goals. Enter `65` for 65%. |
 | Use opponent goalie GSAx so far | Enables the live model and current-game GSAx input. Otherwise the context model is used. |
 | Opponent goalie current-game GSAx | Expected goals faced minus goals allowed by that goalie this game. Exclude empty nets. Use the replacement goalie's own total after a goalie change. |
@@ -53,6 +37,8 @@ The former `main.py` terminal interface has been removed. Running `python app.py
 The three main results show the action now, the recommended pull time, and the estimated chance of finishing regulation tied or ahead. **Pull time means time remaining on the game clock**, not how long to wait. A result of **No pull recommended** is possible.
 
 The **Model info** section explains the calculation and shows the **Optimal Pull time** chart. Its lines compare **Pull now** with **Wait, then check again**. The dashed line marks the recommended pull time when one is recommended.
+
+**Attempt direction:** Positive values favor your team. A stronger five-on-five attempt differential improves the learned scoring outlook, but the best pull time can move earlier or later because both the goalie-in and goalie-out forecasts change. A later pull does not mean the model treats positive attempts as an opponent advantage.
 
 Update the inputs when the game changes. A future pull time follows the no-new-goal path with unchanged shot context and GSAx. Inputs outside the observed GSAx training range produce an extrapolation warning. Similar inputs can produce the same action even when their probability estimates differ.
 
@@ -123,38 +109,12 @@ Probability evaluation uses **log loss**, **multiclass Brier score**, and groupe
 | `planner.py` | Dynamic programming and optional caution scenarios. |
 | `evaluation.py` | Probability diagnostics, policy comparisons and sensitivity analysis. |
 | `model_context/` | Included trained models and training metadata. |
-| `results/` | Runtime model copy created by setup; also the default destination for regenerated evaluation files. |
+| `results/` | Equivalent model folder used by the ZIP distribution; also holds its saved evaluation outputs. |
+| `requirements.txt` | Python dependencies, including Streamlit and versions compatible with the saved models. |
+| `tests/test_attempt_direction.py` | Checks that positive attempt differential favors the requesting team. |
 | `data/` | Processed dataset, source manifests, dictionary and preparation audit. |
 
-The GUI uses `context.joblib`, `live.joblib` and `training_metadata.json`. `score_clock.joblib` supports comparison experiments. The former terminal scripts, separate methods document and test suite are not part of this repository snapshot.
-
-## Optional retraining and evaluation
-
-For development, run the following **Python code** from an IDE or notebook with the repository as its working directory. Retraining uses the included processed dataset and overwrites generated files in `results/`:
-
-```python
-import pandas as pd
-from model import train
-from evaluation import evaluate
-
-frame = pd.read_csv('data/intervals.csv.gz')
-models = train(frame, 'results')
-evaluate(frame, models, output='results', sample_size=100)
-```
-
-Restart the GUI after changing saved models so it reloads them. The training function also writes the metrics and calibration data required by the evaluation function. The checked-in model folder contains the trained assets, rather than a complete saved evaluation report.
-
-To reconstruct data from original sources, use the importable preparation functions before training:
-
-```python
-from data import download_shots, download_shifts, prepare
-
-download_shots('data/raw')
-download_shifts('data/nhl_shifts')
-frame = prepare('data/raw', 'data/nhl_shifts', 'data/intervals.csv.gz', 'data/nhl_events')
-```
-
-Downloads are cached and reconstruction can take time. Source filenames and columns must be preserved. Running the GUI itself does not require these downloads.
+The GUI uses `context.joblib`, `live.joblib` and `training_metadata.json`. `score_clock.joblib` supports comparison experiments. The application uses the GUI for recommendations.
 
 ## Assumptions and limitations
 

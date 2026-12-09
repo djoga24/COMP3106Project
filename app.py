@@ -17,16 +17,22 @@ st.title('When should a team pull its goalie?')
 st.write('The model chooses timing to maximize the estimated chance of finishing regulation tied or ahead.')
 
 
+APP_DIR=Path(__file__).resolve().parent
+MODEL_DIR=next((folder for folder in [APP_DIR/'model_context',APP_DIR/'results']
+                if (folder/'context.joblib').is_file()),APP_DIR/'model_context')
+
+
 @st.cache_resource
-def load_models():
-    return {name:joblib.load(Path('results')/f'{name}.joblib')
-            for name in saved_model_names('results') if (Path('results')/f'{name}.joblib').exists()}
+def load_models(model_dir):
+    folder=Path(model_dir)
+    return {name:joblib.load(folder/f'{name}.joblib')
+            for name in saved_model_names(folder) if (folder/f'{name}.joblib').exists()}
 
 
-if not Path('results/context.joblib').exists():
-    st.info('Extract the complete project with trained models. See README.md for Python retraining instructions.')
+if not (MODEL_DIR/'context.joblib').exists():
+    st.info('The trained models are missing. Download and extract the complete project, including its model folder.')
     st.stop()
-models=load_models()
+models=load_models(str(MODEL_DIR))
 if any(getattr(m,'interval_seconds',5)!=1 or not getattr(m,'supports_terminal_states',False)
        or getattr(m,'planner_schema',0)!=3 for m in models.values()):
     st.error('Incompatible models. Extract the complete current project or rebuild and train.')
@@ -36,7 +42,7 @@ with st.sidebar:
     seconds=st.number_input('Seconds remaining',min_value=1,max_value=600,value=180,step=1,key='seconds_left',help='Enter whole seconds from 1 to 600; 292 means 4:52 remaining.')
     st.markdown(f'**Game clock:** {seconds//60}:{seconds%60:02d} remaining')
     deficit=st.selectbox('Goals behind',[1,2,3,4,5])
-    shot_diff=st.slider('Five-on-five unblocked attempt differential',-40,40,0)
+    shot_diff=st.slider('Five-on-five unblocked attempts (your team − opponent)',-40,40,0,format='%+d',help='Positive favors your team: +40 means 40 more attempts for your team; −40 means 40 more for the opponent. Better five-on-five play can favor waiting longer before pulling.')
     xgf=st.slider('Five-on-five xGF percentage',0,100,50,help='Your team’s share of combined five-on-five expected goals. For example, 65 means 65%.')/100
     live_enabled=st.checkbox('Use opponent goalie GSAx so far',key='live_enabled')
     gsax=0.
