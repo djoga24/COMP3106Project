@@ -20,11 +20,11 @@ st.write('The model chooses timing to maximize the estimated chance of finishing
 
 @st.cache_resource
 def load_models():
-    return {name:joblib.load(Path('results')/f'{name}.joblib')
-            for name in saved_model_names('results') if (Path('results')/f'{name}.joblib').exists()}
+    return {name:joblib.load(Path('model_context')/f'{name}.joblib')
+            for name in saved_model_names('model_context') if (Path('model_context')/f'{name}.joblib').exists()}
 
 
-if not Path('results/context.joblib').exists():
+if not Path('model_context/context.joblib').exists():
     st.info('Extract the complete project with trained models. See README.md for Python retraining instructions.')
     st.stop()
 models=load_models()
