@@ -1,8 +1,7 @@
-# When should an NHL team pull its goalie?
+# Goalie Pull Model
 
-A Python project for **COMP 3106 A**, by **Dev Jogalekar**. It combines supervised learning with sequential planning to recommend **PULL** or **WAIT**, suggest a pull time, and estimate the chance of finishing regulation **tied or ahead**.
-
-The application uses a Streamlit GUI. Inputs are entered manually; the trained models run locally without a live game feed. Overtime and shootouts are outside the objective.
+## Author: Dev Jogalekar- Carleton University
+## Last Updated: 2026-12-08
 
 ## Run the app
 
