@@ -86,7 +86,6 @@ NHL shift charts supply goalie/skater occupancy. NHL play-by-play [SportsDataver
 | --- | --- |
 | `app.py` | Runs the Streamlit GUI. |
 | `data.py` | Reads in and processes the hockey data. |
-| `evaluation.py` | Calculates model evaluation metrics. |
 | `model.py` | Creates and trains the scoring models. |
 | `planner.py` | Plans pull timing in five-second intervals and handles caution mode. |
 | `requirements.txt` | Lists the Python packages needed to run the app. |
