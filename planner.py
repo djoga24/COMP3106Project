@@ -5,6 +5,7 @@ import pandas as pd
 from data import LIVE_COLUMNS
 
 
+
 @dataclass(frozen=True)
 class Situation:
     seconds_left: int = 180
