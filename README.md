@@ -103,7 +103,6 @@ Evaluation covers:
 
 The default policy comparison samples **100 test-season games** using seed **3106**. Strategies are compared under the same learned scoring environment; these estimates do not demonstrate causal improvements in actual NHL games. Although fitting and selection use earlier seasons, repeated inspection during development limits treating the test season as a completely untouched final assessment.
 
-Evaluation is separate from the GUI and does not overwrite its saved models. The duration experiment fits a separate comparison model in memory. A rerun replaces the evaluation reports and may take several minutes.
 
 ## Project files
 
@@ -119,7 +118,7 @@ Evaluation is separate from the GUI and does not overwrite its saved models. The
 | `model_context/` | Stores trained models and training information. |
 | `evaluation_results/` | Stores evaluation tables, plots and run details. |
 
-The GUI loads `context.joblib`, `live.joblib` and `training_metadata.json` from `model_context/`. `score_clock.joblib` supports comparison experiments. The GUI does not import or run `evaluation.py`.
+The GUI loads `context.joblib`, `live.joblib` and `training_metadata.json` from `model_context/`. `score_clock.joblib` supports comparison experiments.
 
 ## Limitations
 
