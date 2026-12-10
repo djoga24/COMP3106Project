@@ -120,12 +120,6 @@ The default policy comparison samples **100 test-season games** using seed **310
 
 The GUI loads `context.joblib`, `live.joblib` and `training_metadata.json` from `model_context/`. `score_clock.joblib` supports comparison experiments.
 
-## Limitations
-
-- The forecast covers five-on-five and six-on-five play. Power plays, evolving possession, specific player matchups, overtime and shootouts are excluded.
-- Historical coaching choices affect which goalie-out situations are observed. Sparse early-pull examples and unobserved context limit causal interpretation and extrapolation.
-- Shift timing, event quality, goalie identification and exclusions affect the reconstructed exposure. The upstream xG model's historical training cutoff is outside this project's control.
-- Recommended timing is optimal within the model's assumptions, rather than a guarantee of the best real-world decision.
 
 ## References
 
