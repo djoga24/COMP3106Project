@@ -1,0 +1,900 @@
+{
+  "checks": "passed",
+  "dataset_rows": 3785125,
+  "primary_model": "live",
+  "sampled_games": 100,
+  "sampling_seed": 3106,
+  "actions_now": {
+    "WAIT": 60,
+    "PULL": 40
+  },
+  "model_checks": [
+    {
+      "model": "live",
+      "refit_rows": 3136717,
+      "test_rows": 648408,
+      "recomputed_log_loss": 0.014627259268843553,
+      "solver_converged": true
+    },
+    {
+      "model": "context",
+      "refit_rows": 3136717,
+      "test_rows": 648408,
+      "recomputed_log_loss": 0.014628147614734358,
+      "solver_converged": true
+    },
+    {
+      "model": "score_clock",
+      "refit_rows": 3136717,
+      "test_rows": 648408,
+      "recomputed_log_loss": 0.014631066702485956,
+      "solver_converged": true
+    }
+  ],
+  "exposure_rates": [
+    {
+      "season": 2018,
+      "pulled": 0,
+      "seconds": 434716,
+      "goals_for_per60": 1.9875044856872073,
+      "goals_against_per60": 2.2856301585402883
+    },
+    {
+      "season": 2019,
+      "pulled": 0,
+      "seconds": 367150,
+      "goals_for_per60": 1.9316355712923874,
+      "goals_against_per60": 2.029688138363067
+    },
+    {
+      "season": 2019,
+      "pulled": 1,
+      "seconds": 37956,
+      "goals_for_per60": 7.398039835599115,
+      "goals_against_per60": 19.633259563705344
+    },
+    {
+      "season": 2020,
+      "pulled": 0,
+      "seconds": 293894,
+      "goals_for_per60": 2.155879330643021,
+      "goals_against_per60": 2.253873845672249
+    },
+    {
+      "season": 2020,
+      "pulled": 1,
+      "seconds": 29368,
+      "goals_for_per60": 7.477526559520567,
+      "goals_against_per60": 19.735766821029692
+    },
+    {
+      "season": 2021,
+      "pulled": 0,
+      "seconds": 594565,
+      "goals_for_per60": 2.173690008661795,
+      "goals_against_per60": 2.258457864152784
+    },
+    {
+      "season": 2021,
+      "pulled": 1,
+      "seconds": 67507,
+      "goals_for_per60": 7.145925607714756,
+      "goals_against_per60": 23.19759432355163
+    },
+    {
+      "season": 2022,
+      "pulled": 0,
+      "seconds": 593318,
+      "goals_for_per60": 2.226799119527808,
+      "goals_against_per60": 2.3724208603143677
+    },
+    {
+      "season": 2022,
+      "pulled": 1,
+      "seconds": 63825,
+      "goals_for_per60": 6.7685076380728555,
+      "goals_against_per60": 21.884841363102232
+    },
+    {
+      "season": 2023,
+      "pulled": 0,
+      "seconds": 587093,
+      "goals_for_per60": 2.164563365599658,
+      "goals_against_per60": 2.189090995804753
+    },
+    {
+      "season": 2023,
+      "pulled": 1,
+      "seconds": 67325,
+      "goals_for_per60": 6.470107686594876,
+      "goals_against_per60": 20.961010025993318
+    },
+    {
+      "season": 2024,
+      "pulled": 0,
+      "seconds": 570661,
+      "goals_for_per60": 2.081796372978003,
+      "goals_against_per60": 2.2521251671307483
+    },
+    {
+      "season": 2024,
+      "pulled": 1,
+      "seconds": 77747,
+      "goals_for_per60": 6.065828906581604,
+      "goals_against_per60": 20.74420877975999
+    }
+  ],
+  "frequency_baselines": [
+    {
+      "baseline": "global_frequencies",
+      "n": 648408,
+      "log_loss": 0.015424127047840634,
+      "multiclass_brier": 0.0038991481064206235
+    },
+    {
+      "baseline": "goalie_status_frequencies",
+      "n": 648408,
+      "log_loss": 0.014659737018751713,
+      "multiclass_brier": 0.00389209740515975
+    }
+  ],
+  "live_features": {
+    "scenarios": 36,
+    "contexts": 12,
+    "contexts_with_changed_probabilities": 12,
+    "contexts_with_changed_pull_time": 2,
+    "policy": "model_only",
+    "examples": [
+      {
+        "opponent_game_gsax": -2.0,
+        "objective": "tied_or_ahead_at_final_horn",
+        "nonloss_probability": 0.21813906752878734,
+        "pull_now_probability": 0.21559728090858157,
+        "wait_then_optimize_probability": 0.21813906752878734,
+        "seconds_until_pull": 50,
+        "action_now": "WAIT",
+        "recommended_pull_seconds": 250,
+        "pull_now_advantage_percentage_points": -0.2541786620205766,
+        "timing_is_conditional_on_no_new_events": true,
+        "final_step_seconds": 5,
+        "opponent_response_modeled": true,
+        "extra_attacker_duration_modeled": true,
+        "policy": "model_only"
+      },
+      {
+        "opponent_game_gsax": 0.0,
+        "objective": "tied_or_ahead_at_final_horn",
+        "nonloss_probability": 0.22195162138121244,
+        "pull_now_probability": 0.21948358486068892,
+        "wait_then_optimize_probability": 0.22195162138121244,
+        "seconds_until_pull": 50,
+        "action_now": "WAIT",
+        "recommended_pull_seconds": 250,
+        "pull_now_advantage_percentage_points": -0.246803652052352,
+        "timing_is_conditional_on_no_new_events": true,
+        "final_step_seconds": 5,
+        "opponent_response_modeled": true,
+        "extra_attacker_duration_modeled": true,
+        "policy": "model_only"
+      },
+      {
+        "opponent_game_gsax": 2.0,
+        "objective": "tied_or_ahead_at_final_horn",
+        "nonloss_probability": 0.22579789228748062,
+        "pull_now_probability": 0.22340270444239319,
+        "wait_then_optimize_probability": 0.22579789228748062,
+        "seconds_until_pull": 50,
+        "action_now": "WAIT",
+        "recommended_pull_seconds": 250,
+        "pull_now_advantage_percentage_points": -0.23951878450874375,
+        "timing_is_conditional_on_no_new_events": true,
+        "final_step_seconds": 5,
+        "opponent_response_modeled": true,
+        "extra_attacker_duration_modeled": true,
+        "policy": "model_only"
+      }
+    ]
+  },
+  "rate_sensitivity": [
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 175
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 180,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 180
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 265
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 210
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 175
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 250
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 205
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 290
+    },
+    {
+      "seconds": 300,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 240
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 270
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 300,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 300
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 265
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 210
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 175
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 320
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 250
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 205
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 380
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 290
+    },
+    {
+      "seconds": 600,
+      "deficit": 1,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 240
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 405
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 320
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 0.8,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 270
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 490
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 385
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 1.0,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 320
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 0.8,
+      "pull_seconds": 585
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.0,
+      "pull_seconds": 445
+    },
+    {
+      "seconds": 600,
+      "deficit": 2,
+      "scoring_multiplier": 1.2,
+      "conceding_multiplier": 1.2,
+      "pull_seconds": 365
+    }
+  ],
+  "duration_exposure": [
+    {
+      "season": 2019,
+      "duration_band": "0-29",
+      "seconds": 14984,
+      "games": 449,
+      "goals_for": 30,
+      "goals_against": 62
+    },
+    {
+      "season": 2019,
+      "duration_band": "30-59",
+      "seconds": 10459,
+      "games": 375,
+      "goals_for": 30,
+      "goals_against": 56
+    },
+    {
+      "season": 2019,
+      "duration_band": "60-119",
+      "seconds": 9947,
+      "games": 280,
+      "goals_for": 17,
+      "goals_against": 74
+    },
+    {
+      "season": 2019,
+      "duration_band": "120+",
+      "seconds": 2566,
+      "games": 84,
+      "goals_for": 1,
+      "goals_against": 15
+    },
+    {
+      "season": 2020,
+      "duration_band": "0-29",
+      "seconds": 11875,
+      "games": 358,
+      "goals_for": 18,
+      "goals_against": 57
+    },
+    {
+      "season": 2020,
+      "duration_band": "30-59",
+      "seconds": 8126,
+      "games": 299,
+      "goals_for": 22,
+      "goals_against": 43
+    },
+    {
+      "season": 2020,
+      "duration_band": "60-119",
+      "seconds": 7535,
+      "games": 206,
+      "goals_for": 15,
+      "goals_against": 51
+    },
+    {
+      "season": 2020,
+      "duration_band": "120+",
+      "seconds": 1832,
+      "games": 60,
+      "goals_for": 6,
+      "goals_against": 10
+    },
+    {
+      "season": 2021,
+      "duration_band": "0-29",
+      "seconds": 26465,
+      "games": 751,
+      "goals_for": 51,
+      "goals_against": 125
+    },
+    {
+      "season": 2021,
+      "duration_band": "30-59",
+      "seconds": 18013,
+      "games": 635,
+      "goals_for": 28,
+      "goals_against": 134
+    },
+    {
+      "season": 2021,
+      "duration_band": "60-119",
+      "seconds": 17288,
+      "games": 465,
+      "goals_for": 36,
+      "goals_against": 128
+    },
+    {
+      "season": 2021,
+      "duration_band": "120+",
+      "seconds": 5741,
+      "games": 158,
+      "goals_for": 19,
+      "goals_against": 48
+    },
+    {
+      "season": 2022,
+      "duration_band": "0-29",
+      "seconds": 24793,
+      "games": 731,
+      "goals_for": 31,
+      "goals_against": 124
+    },
+    {
+      "season": 2022,
+      "duration_band": "30-59",
+      "seconds": 17167,
+      "games": 621,
+      "goals_for": 47,
+      "goals_against": 88
+    },
+    {
+      "season": 2022,
+      "duration_band": "60-119",
+      "seconds": 17184,
+      "games": 462,
+      "goals_for": 31,
+      "goals_against": 134
+    },
+    {
+      "season": 2022,
+      "duration_band": "120+",
+      "seconds": 4681,
+      "games": 151,
+      "goals_for": 11,
+      "goals_against": 42
+    },
+    {
+      "season": 2023,
+      "duration_band": "0-29",
+      "seconds": 25554,
+      "games": 740,
+      "goals_for": 35,
+      "goals_against": 122
+    },
+    {
+      "season": 2023,
+      "duration_band": "30-59",
+      "seconds": 17593,
+      "games": 624,
+      "goals_for": 39,
+      "goals_against": 122
+    },
+    {
+      "season": 2023,
+      "duration_band": "60-119",
+      "seconds": 18257,
+      "games": 450,
+      "goals_for": 30,
+      "goals_against": 105
+    },
+    {
+      "season": 2023,
+      "duration_band": "120+",
+      "seconds": 5921,
+      "games": 167,
+      "goals_for": 17,
+      "goals_against": 43
+    },
+    {
+      "season": 2024,
+      "duration_band": "0-29",
+      "seconds": 28215,
+      "games": 785,
+      "goals_for": 40,
+      "goals_against": 110
+    },
+    {
+      "season": 2024,
+      "duration_band": "30-59",
+      "seconds": 20216,
+      "games": 698,
+      "goals_for": 32,
+      "goals_against": 137
+    },
+    {
+      "season": 2024,
+      "duration_band": "60-119",
+      "seconds": 21495,
+      "games": 537,
+      "goals_for": 42,
+      "goals_against": 141
+    },
+    {
+      "season": 2024,
+      "duration_band": "120+",
+      "seconds": 7821,
+      "games": 207,
+      "goals_for": 17,
+      "goals_against": 60
+    }
+  ],
+  "duration_comparison": {
+    "duration_selected": true,
+    "baseline_C_selected_on_2023": 0.01,
+    "heldout_season": 2024,
+    "goalie_out_games": 818,
+    "duration_metrics": {
+      "n": 77747,
+      "goals_for": 131,
+      "goals_against": 448,
+      "log_loss": 0.04774777164829423,
+      "multiclass_brier": 0.01479904461816607,
+      "predicted_for": 0.001961036332703956,
+      "observed_for": 0.0016849524740504456,
+      "predicted_against": 0.00601691915832673,
+      "observed_against": 0.005762280216599997
+    },
+    "pooled_metrics": {
+      "n": 77747,
+      "goals_for": 131,
+      "goals_against": 448,
+      "log_loss": 0.04789705634490192,
+      "multiclass_brier": 0.01480311247337229,
+      "predicted_for": 0.0019427105249377131,
+      "observed_for": 0.0016849524740504456,
+      "predicted_against": 0.005944794273055751,
+      "observed_against": 0.005762280216599997
+    },
+    "log_loss_duration_minus_pooled": -0.00014928469660769036,
+    "game_bootstrap_95_percent_interval": [
+      -0.0002538628057134309,
+      -5.295183088867913e-05
+    ],
+    "interpretation": "Negative log-loss difference favors duration. The cluster interval is predictive, not a confidence interval for real-world pull timing or causal benefit."
+  },
+  "opponent_pull_policy": {
+    "1": {
+      "seconds": 110,
+      "games": 1684
+    },
+    "2": {
+      "seconds": 170,
+      "games": 1199
+    },
+    "3": {
+      "seconds": 255,
+      "games": 244
+    }
+  },
+  "data_sha256": "f7f1a504d93b21bc4edc4596ff68524daea2621909c4815e7626264af4cf3c6e",
+  "decision_policy": "model_only",
+  "optional_caution": {
+    "interpretation": "User-selected reductions of positive six-on-five scoring uplift. These are sensitivity scenarios, not fitted corrections or confidence intervals.",
+    "examples": [
+      {
+        "xgf": 0.35,
+        "opponent_game_gsax": 0.0,
+        "caution_percent": 0,
+        "pull_seconds": 290,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.237723338864281,
+        "scenario_value": 0.237723338864281
+      },
+      {
+        "xgf": 0.35,
+        "opponent_game_gsax": 0.0,
+        "caution_percent": 25,
+        "pull_seconds": 245,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.23585804733867943,
+        "scenario_value": 0.20058942578152214
+      },
+      {
+        "xgf": 0.35,
+        "opponent_game_gsax": 0.0,
+        "caution_percent": 50,
+        "pull_seconds": 190,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.22744451290065018,
+        "scenario_value": 0.1666817204265008
+      },
+      {
+        "xgf": 0.35,
+        "opponent_game_gsax": 0.0,
+        "caution_percent": 75,
+        "pull_seconds": 95,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.1934577039171384,
+        "scenario_value": 0.139246540433648
+      },
+      {
+        "xgf": 0.65,
+        "opponent_game_gsax": 1.2,
+        "caution_percent": 0,
+        "pull_seconds": 250,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.22425536125828144,
+        "scenario_value": 0.22425536125828144
+      },
+      {
+        "xgf": 0.65,
+        "opponent_game_gsax": 1.2,
+        "caution_percent": 25,
+        "pull_seconds": 210,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.2224851570364543,
+        "scenario_value": 0.1915362057071159
+      },
+      {
+        "xgf": 0.65,
+        "opponent_game_gsax": 1.2,
+        "caution_percent": 50,
+        "pull_seconds": 170,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.2163022451763043,
+        "scenario_value": 0.16161463459385464
+      },
+      {
+        "xgf": 0.65,
+        "opponent_game_gsax": 1.2,
+        "caution_percent": 75,
+        "pull_seconds": 85,
+        "action_now": "WAIT",
+        "original_model_policy_value": 0.18848620293889604,
+        "scenario_value": 0.13823435286585786
+      }
+    ]
+  },
+  "interpretation": "All policy values use a common learned environment. Model timing has no historical-coverage constraint, pull-by deadline or possession-delay rule. Fixed thresholds are research baselines only. These comparisons do not establish causal real-world benefit."
+}

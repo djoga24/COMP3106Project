@@ -1,0 +1,182 @@
+{
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "validation_tuning": [
+    {
+      "model": "context",
+      "duration": false,
+      "C": 0.01,
+      "validation_goalie_in_log_loss": 0.010163680788929607,
+      "validation_goalie_out_log_loss": 0.048941453127549606,
+      "validation_balanced_log_loss": 0.029552566958239608
+    },
+    {
+      "model": "context",
+      "duration": false,
+      "C": 0.1,
+      "validation_goalie_in_log_loss": 0.010163482575682985,
+      "validation_goalie_out_log_loss": 0.0489432304783638,
+      "validation_balanced_log_loss": 0.029553356527023393
+    },
+    {
+      "model": "context",
+      "duration": false,
+      "C": 1.0,
+      "validation_goalie_in_log_loss": 0.010163462496787618,
+      "validation_goalie_out_log_loss": 0.04894408823598221,
+      "validation_balanced_log_loss": 0.029553775366384913
+    },
+    {
+      "model": "context",
+      "duration": false,
+      "C": 10.0,
+      "validation_goalie_in_log_loss": 0.010163477771661798,
+      "validation_goalie_out_log_loss": 0.0489440981211805,
+      "validation_balanced_log_loss": 0.029553787946421148
+    },
+    {
+      "model": "context",
+      "duration": true,
+      "C": 0.01,
+      "validation_goalie_in_log_loss": 0.010163623924225635,
+      "validation_goalie_out_log_loss": 0.04889847376764593,
+      "validation_balanced_log_loss": 0.029531048845935784
+    },
+    {
+      "model": "context",
+      "duration": true,
+      "C": 0.1,
+      "validation_goalie_in_log_loss": 0.010163460687609751,
+      "validation_goalie_out_log_loss": 0.04890123406509739,
+      "validation_balanced_log_loss": 0.02953234737635357
+    },
+    {
+      "model": "context",
+      "duration": true,
+      "C": 1.0,
+      "validation_goalie_in_log_loss": 0.010163470590708153,
+      "validation_goalie_out_log_loss": 0.04890210827696887,
+      "validation_balanced_log_loss": 0.02953278943383851
+    },
+    {
+      "model": "context",
+      "duration": true,
+      "C": 10.0,
+      "validation_goalie_in_log_loss": 0.010163478850551478,
+      "validation_goalie_out_log_loss": 0.048902234026120504,
+      "validation_balanced_log_loss": 0.029532856438335992
+    },
+    {
+      "model": "live",
+      "duration": true,
+      "C": 0.01,
+      "validation_goalie_in_log_loss": 0.010165196788757703,
+      "validation_goalie_out_log_loss": 0.04889886812191178,
+      "validation_balanced_log_loss": 0.029532032455334742
+    },
+    {
+      "model": "live",
+      "duration": true,
+      "C": 0.1,
+      "validation_goalie_in_log_loss": 0.010164917299234561,
+      "validation_goalie_out_log_loss": 0.04890178504673177,
+      "validation_balanced_log_loss": 0.029533351172983165
+    },
+    {
+      "model": "live",
+      "duration": true,
+      "C": 1.0,
+      "validation_goalie_in_log_loss": 0.010164896261297605,
+      "validation_goalie_out_log_loss": 0.04890267482878901,
+      "validation_balanced_log_loss": 0.02953378554504331
+    },
+    {
+      "model": "live",
+      "duration": true,
+      "C": 10.0,
+      "validation_goalie_in_log_loss": 0.010164883328986086,
+      "validation_goalie_out_log_loss": 0.04890279991052756,
+      "validation_balanced_log_loss": 0.029533841619756824
+    },
+    {
+      "model": "score_clock",
+      "duration": true,
+      "C": 0.01,
+      "validation_goalie_in_log_loss": 0.010166618663859381,
+      "validation_goalie_out_log_loss": 0.04887473015194166,
+      "validation_balanced_log_loss": 0.02952067440790052
+    },
+    {
+      "model": "score_clock",
+      "duration": true,
+      "C": 0.1,
+      "validation_goalie_in_log_loss": 0.010166663179791795,
+      "validation_goalie_out_log_loss": 0.04887280986185475,
+      "validation_balanced_log_loss": 0.02951973652082327
+    },
+    {
+      "model": "score_clock",
+      "duration": true,
+      "C": 1.0,
+      "validation_goalie_in_log_loss": 0.01016668696166631,
+      "validation_goalie_out_log_loss": 0.048872681144003394,
+      "validation_balanced_log_loss": 0.029519684052834852
+    },
+    {
+      "model": "score_clock",
+      "duration": true,
+      "C": 10.0,
+      "validation_goalie_in_log_loss": 0.010166689700304352,
+      "validation_goalie_out_log_loss": 0.04887264733169742,
+      "validation_balanced_log_loss": 0.029519668516000887
+    }
+  ],
+  "training_seasons": [
+    2018,
+    2022
+  ],
+  "tuning_season": 2023,
+  "refit_through": 2023,
+  "test_season": 2024,
+  "optimizer_tolerance": 1e-07,
+  "exposure_source": "official_NHL_shifts",
+  "score_states": "trailing_tied_leading",
+  "feature_clock_bin_seconds": 15,
+  "pull_clock_assumption": "duration_bands",
+  "planner_schema": 3,
+  "duration_selected_on": 2023,
+  "selection_metric": "mean goalie-in/out validation log loss",
+  "opponent_pull_policy": {
+    "1": {
+      "seconds": 110,
+      "games": 1684
+    },
+    "2": {
+      "seconds": 170,
+      "games": 1199
+    },
+    "3": {
+      "seconds": 255,
+      "games": 244
+    }
+  },
+  "live_goalie_schema": 2,
+  "live_goalie_features": [
+    "opponent_game_gsax"
+  ],
+  "interval_seconds": 1,
+  "models": [
+    "live",
+    "context",
+    "score_clock"
+  ],
+  "classes": [
+    "no_goal",
+    "goal_for",
+    "goal_against"
+  ],
+  "decision_policy": "model_only"
+}
